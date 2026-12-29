@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card"><h1>{{ heading }}</h1>
+<form method="post">{{ form.hidden_tag() }}
+<label>{{ form.admission_no.label }}{{ form.admission_no(class="field") }}</label>
+<label>{{ form.full_name.label }}{{ form.full_name(class="field") }}</label>
+<label>{{ form.class_name.label }}{{ form.class_name(class="field") }}</label>
+<label>{{ form.guardian_contact.label }}{{ form.guardian_contact(class="field") }}</label>
+<button class="btn" type="submit">Save student</button> <a href="{{ url_for('students') }}">Cancel</a>
+</form></div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel-head"><h1>School resources</h1>{% if current_user.role in ['admin','teacher'] %}<a class="btn" href="{{ url_for('add_resource') }}">+ Add resource</a>{% endif %}</div>
+<div class="panel"><table><thead><tr><th>Resource</th><th>Description</th><th>Quantity</th><th>Status</th><th>Update quantity</th></tr></thead><tbody>
+{% for r in resources %}<tr><td>{{ r.title }}</td><td>{{ r.description }}</td><td>{{ r.quantity }}</td><td>{% if r.quantity <= r.minimum_quantity %}<span class="pill low">Low stock</span>{% else %}<span class="pill good">In stock</span>{% endif %}</td><td>
+{% if current_user.role in ['admin','teacher'] %}<form class="inline" method="post" action="{{ url_for('update_resource', resource_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input class="field quantity" type="number" min="0" name="quantity" value="{{ r.quantity }}"><button class="btn small-btn">Save</button></form>{% else %}—{% endif %}
+</td></tr>{% else %}<tr><td colspan="5">No resources added.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

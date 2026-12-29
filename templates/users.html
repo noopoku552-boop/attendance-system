@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>User accounts</h1>
+<div class="panel"><h2>Create account</h2><form method="post" class="user-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Username<input class="field" name="username" required maxlength="80"></label>
+<label>Temporary password (10+ characters)<input class="field" type="password" name="password" required minlength="10"></label>
+<label>Role<select class="field" name="role"><option value="teacher">Teacher</option><option value="admin">Administrator</option></select></label>
+<button class="btn">Create account</button></form></div>
+<div class="panel"><h2>Existing accounts</h2><table><thead><tr><th>Username</th><th>Role</th></tr></thead><tbody>{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.role|title }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

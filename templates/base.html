@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DASHS SCI class{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if current_user.is_authenticated %}
+  <nav class="navbar">
+    <a class="brand" href="{{ url_for('dashboard') }}">DASHS SCI class</a>
+    <div class="navlinks">
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('students') }}">Students</a>
+      {% if current_user.role in ['admin','teacher'] %}
+      <a href="{{ url_for('attendance') }}">Attendance</a>
+      <a href="{{ url_for('attendance_report') }}">Reports</a>
+      {% endif %}
+      <a href="{{ url_for('resources') }}">Resources</a>
+      {% if current_user.role == 'admin' %}<a href="{{ url_for('manage_users') }}">Users</a>{% endif %}
+      <a href="{{ url_for('logout') }}">Log out</a>
+    </div>
+  </nav>
+  {% endif %}
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>DASHS SCI class · School Management Portal</footer>
+</body>
+</html>

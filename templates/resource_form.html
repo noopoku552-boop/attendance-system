@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card"><h1>Add resource</h1><form method="post">{{ form.hidden_tag() }}
+<label>{{ form.title.label }}{{ form.title(class="field") }}</label>
+<label>{{ form.description.label }}{{ form.description(class="field", rows="3") }}</label>
+<label>{{ form.quantity.label }}{{ form.quantity(class="field", type="number", min="0") }}</label>
+<label>{{ form.minimum_quantity.label }}{{ form.minimum_quantity(class="field", type="number", min="0") }}</label>
+<button class="btn">Save resource</button></form></div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="muted">Welcome, {{ current_user.username }} · {{ current_user.role|title }} · {{ today }}</p>
+<div class="stats">
+  <div class="stat"><span>Students</span><strong>{{ student_count }}</strong></div>
+  <div class="stat"><span>Attendance entries today</span><strong>{{ attendance_today }}</strong></div>
+  <div class="stat"><span>Low-stock resources</span><strong>{{ low_stock }}</strong></div>
+</div>
+<div class="panel">
+  <div class="panel-head"><h2>Recently added students</h2><a class="btn" href="{{ url_for('students') }}">View all</a></div>
+  {% if recent_students %}
+  <table><thead><tr><th>Admission No.</th><th>Name</th><th>Class</th></tr></thead><tbody>
+  {% for s in recent_students %}<tr><td>{{ s.admission_no }}</td><td>{{ s.full_name }}</td><td>{{ s.class_name }}</td></tr>{% endfor %}
+  </tbody></table>
+  {% else %}<p>No student records yet. Add your first student from the Students page.</p>{% endif %}
+</div>
+{% endblock %}

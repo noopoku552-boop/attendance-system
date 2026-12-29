@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel-head"><h1>Attendance</h1><a class="btn secondary" href="{{ url_for('attendance_pdf', day=day.isoformat()) }}">Download PDF</a></div>
+<form method="get" class="search"><label>Date <input class="field" type="date" name="day" value="{{ day.isoformat() }}"></label><button class="btn">Load date</button></form>
+<form method="post" class="panel">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="attendance_date" value="{{ day.isoformat() }}">
+  <p>Choose a status for each student, then save.</p>
+  <table><thead><tr><th>Admission No.</th><th>Student</th><th>Class</th><th>Status</th></tr></thead><tbody>
+  {% for s in students %}<tr><td>{{ s.admission_no }}</td><td>{{ s.full_name }}</td><td>{{ s.class_name }}</td><td>
+    <select class="field compact" name="status_{{ s.id }}">
+      <option value="">Not marked</option>
+      {% for status in ['Present','Absent','Late'] %}<option value="{{ status }}" {% if records.get(s.id)==status %}selected{% endif %}>{{ status }}</option>{% endfor %}
+    </select>
+  </td></tr>{% else %}<tr><td colspan="4">Add students before taking attendance.</td></tr>{% endfor %}
+  </tbody></table>
+  <button class="btn" type="submit">Save attendance</button>
+</form>
+{% endblock %}

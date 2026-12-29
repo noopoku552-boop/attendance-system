@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign in · DASHS SCI class{% endblock %}
+{% block content %}
+<div class="login-card">
+  <h1>DASHS SCI class</h1>
+  <p class="muted">School Management Portal</p>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <label>{{ form.username.label }}{{ form.username(class="field", autocomplete="username") }}</label>
+    <label>{{ form.password.label }}{{ form.password(class="field", autocomplete="current-password") }}</label>
+    <button class="btn full" type="submit">Sign in</button>
+  </form>
+  <p class="small muted">Demo first login: admin / ChangeMe123!</p>
+  <p class="small muted">Change the default password before using real records.</p>
+</div>
+{% endblock %}
