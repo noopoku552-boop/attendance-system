@@ -382,7 +382,7 @@ def initialize_database():
             db.session.commit()
             print("Created first admin account: username=admin. Change the default password immediately.")
 
-
+initialize_database()
 if __name__ == "__main__":
     initialize_database()
     app.run(debug=True)
