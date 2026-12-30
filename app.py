@@ -17,7 +17,7 @@ from io import BytesIO
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-secret-key-before-deployment")
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(app.instance_path, "school.db")
+app.config["SQLALCHEMY_DATABASE_URL"] = os.environ.get("DATABASE_URL", "sqlite:///" + os.path.join(app.instance_path,"school.db").replace("postgres://","postgresql://", 1)
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 csrf = CSRFProtect(app)
 os.makedirs(app.instance_path, exist_ok=True)
